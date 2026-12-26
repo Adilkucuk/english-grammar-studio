@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LexiCoach — A1'den C2'ye İngilizce Gramer & Kişisel Öğretmen</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Left Sidebar: Navigation & CEFR Levels -->
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-logo">LC</div>
+        <div>
+          <div class="brand-name">LexiCoach</div>
+          <div class="brand-sub">A1–C2 Gramer Akademisi</div>
+        </div>
+      </div>
+
+      <nav class="nav-modes">
+        <button class="nav-btn active" data-view="learn">
+          <span class="nav-icon">📚</span>
+          <span>Müfredat & Çalışma</span>
+        </button>
+        <button class="nav-btn" data-view="teacher">
+          <span class="nav-icon">👩‍🏫</span>
+          <span>Öğretmenle Çalış</span>
+          <span class="badge-pill" id="mistakeCountBadge" style="display:none">0</span>
+        </button>
+        <button class="nav-btn" data-view="exam">
+          <span class="nav-icon">🎯</span>
+          <span>Karışık Deneme & Seviye</span>
+        </button>
+        <button class="nav-btn" data-view="progress">
+          <span class="nav-icon">📊</span>
+          <span>İlerleme & Hata Defteri</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-section-title">CEFR Seviyeleri</div>
+      <div class="level-list" id="levelList"></div>
+
+      <div class="sidebar-footer">
+        <div class="xp-card">
+          <div class="xp-row">
+            <span>🔥 Seri: <strong id="streakVal">0</strong></span>
+            <span>⭐ XP: <strong id="xpVal">0</strong></span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="overallProgressFill" style="width: 0%"></div>
+          </div>
+          <div class="xp-sub" id="overallProgressText">0 / 34 ünite tamamlandı</div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <main class="main-content">
+      <!-- Top Bar -->
+      <header class="topbar">
+        <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Menü">☰</button>
+        <div class="topbar-context">
+          <span class="level-chip" id="currentLevelChip">A1</span>
+          <h1 id="topbarTitle">İngilizce Gramer Çalışma Stüdyosu</h1>
+        </div>
+        <div class="topbar-actions">
+          <button class="btn btn-ghost btn-sm" id="speechRateBtn" title="Telaffuz Hızı">🔊 Hız: Normal</button>
+          <button class="btn btn-primary btn-sm" id="askTeacherQuickBtn">👩‍🏫 Öğretmene Sor</button>
+        </div>
+      </header>
+
+      <!-- View 1: Learn & Practice (Curriculum) -->
+      <section class="view active" id="view-learn">
+        <div class="learn-grid">
+          <!-- Unit List for Selected Level -->
+          <div class="unit-panel">
+            <div class="panel-header">
+              <h2 id="levelHeading">A1 — Başlangıç</h2>
+              <p id="levelDesc" class="muted"></p>
+            </div>
+            <div class="unit-cards" id="unitCards"></div>
+          </div>
+
+          <!-- Active Unit Detail & Practice Arena -->
+          <div class="workspace-panel" id="workspacePanel">
+            <div class="unit-tabs">
+              <button class="tab-btn active" data-tab="lesson">📖 Konu Anlatımı</button>
+              <button class="tab-btn" data-tab="practice">🧩 Alıştırmalar (<span id="unitQCount">0</span>)</button>
+              <button class="tab-btn" data-tab="coach">👩‍🏫 Öğretmen Dersi</button>
+            </div>
+
+            <!-- Tab: Lesson -->
+            <div class="tab-content active" id="tab-lesson">
+              <div id="lessonContainer"></div>
+            </div>
+
+            <!-- Tab: Practice -->
+            <div class="tab-content" id="tab-practice">
+              <div class="practice-toolbar">
+                <div class="filter-pills" id="qTypeFilters"></div>
+                <div class="practice-score" id="practiceScore">Doğru: 0 / 0</div>
+              </div>
+              <div id="questionContainer"></div>
+            </div>
+
+            <!-- Tab: Unit Teacher Coach -->
+            <div class="tab-content" id="tab-coach">
+              <div id="unitCoachContainer"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- View 2: Interactive Teacher Studio -->
+      <section class="view" id="view-teacher">
+        <div class="teacher-layout">
+          <div class="teacher-profile-card">
+            <div class="teacher-avatar">👩‍🏫</div>
+            <div>
+              <h2>Öğretmen Evelyn</h2>
+              <p class="muted">Kişisel İngilizce Gramer Koçun • Türkçe & İngilizce rehberlik</p>
+            </div>
+            <div class="teacher-quick-modes">
+              <button class="btn btn-outline btn-sm" data-teacher-action="diagnostic">🧭 Seviye Tespiti Başlat</button>
+              <button class="btn btn-outline btn-sm" data-teacher-action="remedial">🩹 Hata Telafi Antrenmanı</button>
+              <button class="btn btn-outline btn-sm" data-teacher-action="sentence-check">✍️ Cümlemi Kontrol Et</button>
+              <button class="btn btn-outline btn-sm" data-teacher-action="daily-challenge">⚡ Günün Öğretmen Sorusu</button>
+            </div>
+          </div>
+
+          <div class="chat-box">
+            <div class="chat-messages" id="teacherChatMessages"></div>
+            <div class="chat-suggestions" id="teacherChatSuggestions"></div>
+            <form class="chat-input-row" id="teacherChatForm">
+              <input type="text" id="teacherChatInput" placeholder="Bir gramer sorusu sor, İngilizce cümle yaz veya 'B1 anlat' de..." autocomplete="off" />
+              <button type="submit" class="btn btn-primary">Gönder</button>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <!-- View 3: Mixed Exam & Placement -->
+      <section class="view" id="view-exam">
+        <div class="exam-setup-card" id="examSetupCard">
+          <h2>🎯 Karışık Gramer Sınavı & Seviye Ölçümü</h2>
+          <p class="muted">Sadece boşluk doldurma değil: çoktan seçmeli, cümle kurma, hata bulma, dönüştürme, eşleştirme ve doğruluk yargısı sorularıyla kendini test et.</p>
+          <div class="exam-options">
+            <div class="form-group">
+              <label>Seviye Kapsamı</label>
+              <select id="examLevelSelect">
+                <option value="ALL">Tüm Seviyeler (A1 – C2)</option>
+                <option value="A1">A1 — Başlangıç</option>
+                <option value="A2">A2 — Temel</option>
+                <option value="B1">B1 — Orta</option>
+                <option value="B2">B2 — Orta-Üstü</option>
+                <option value="C1">C1 — İleri</option>
+                <option value="C2">C2 — Uzman</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Soru Sayısı</label>
+              <select id="examCountSelect">
+                <option value="5">5 Soru (Hızlı Tur)</option>
+                <option value="10" selected>10 Soru (Standart)</option>
+                <option value="15">15 Soru (Kapsamlı)</option>
+                <option value="25">25 Soru (Maraton)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Soru Çeşidi</label>
+              <select id="examTypeSelect">
+                <option value="ALL">Karışık (Tüm 7 Tür)</option>
+                <option value="mcq">Çoktan Seçmeli</option>
+                <option value="reorder">Cümle Kurma (Sıralama)</option>
+                <option value="error_spot">Hata Bulma</option>
+                <option value="transform">Cümle Dönüştürme</option>
+                <option value="judge">Doğru / Yanlış Yargısı</option>
+                <option value="match">Eşleştirme</option>
+                <option value="fill">Boşluk Doldurma</option>
+              </select>
+            </div>
+          </div>
+          <button class="btn btn-primary" id="startExamBtn">Sınavı Başlat</button>
+        </div>
+        <div id="examArena" style="display:none"></div>
+      </section>
+
+      <!-- View 4: Progress & Mistake Notebook -->
+      <section class="view" id="view-progress">
+        <div class="progress-dashboard" id="progressDashboard"></div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Data Modules (Classic scripts so file:// and http:// both work seamlessly) -->
+  <script src="data/curriculum-meta.js"></script>
+  <script src="data/a1.js"></script>
+  <script src="data/a2.js"></script>
+  <script src="data/b1.js"></script>
+  <script src="data/b2.js"></script>
+  <script src="data/c1.js"></script>
+  <script src="data/c2.js"></script>
+  <script src="teacher.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
